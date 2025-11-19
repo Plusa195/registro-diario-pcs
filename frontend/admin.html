@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Administrador - Registro de PCs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="admin.js" defer></script>
+</head>
+<body class="bg-sky-50 min-h-screen">
+    <!-- LOGIN ADMIN -->
+    <div id="adminLogin" class="min-h-screen flex items-center justify-center px-4 bg-sky-50">
+        <div class="w-full max-w-sm bg-white rounded-xl shadow-md p-6 space-y-4">
+            <h1 class="text-xl font-bold text-blue-700 text-center">
+                Panel Administrador
+            </h1>
+            <p class="text-sm text-gray-600 text-center">
+                Ingresa con las credenciales de administrador.
+            </p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-1" for="adminLoginUser">
+                        Usuario
+                    </label>
+                    <input
+                        type="text"
+                        id="adminLoginUser"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                        placeholder="admin"
+                    />
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-1" for="adminLoginPass">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        id="adminLoginPass"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                        placeholder="••••••••"
+                    />
+                </div>
+            </div>
+            <button
+                type="button"
+                id="adminLoginBtn"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg shadow-sm"
+            >
+                Iniciar sesión
+            </button>
+            <p
+                id="adminLoginError"
+                class="text-sm text-red-600 text-center hidden"
+            ></p>
+        </div>
+    </div>
+
+    <!-- APLICACIÓN ADMIN -->
+    <div id="adminApp" class="min-h-screen flex flex-col hidden">
+        <!-- BARRA SUPERIOR ADMIN -->
+        <header class="shadow-md">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-white">
+                        Panel Administrador
+                    </h1>
+                    <p class="text-sky-100 text-sm sm:text-base">
+                        Registro Diario de PCs · Gestión completa
+                    </p>
+                </div>
+                <nav class="flex flex-wrap gap-2">
+                    <button
+                        type="button"
+                        data-target="admin-section-loans"
+                        class="admin-nav-btn px-3 py-2 rounded-md text-sm font-semibold bg-white/10 text-white border border-white/30 hover:bg-white/20"
+                    >
+                        Préstamos
+                    </button>
+                    <button
+                        type="button"
+                        data-target="admin-section-devices"
+                        class="admin-nav-btn px-3 py-2 rounded-md text-sm font-semibold text-white/90 hover:bg-white/10 border border-white/20"
+                    >
+                        Equipos y salas
+                    </button>
+                    <button
+                        type="button"
+                        data-target="admin-section-users"
+                        class="admin-nav-btn px-3 py-2 rounded-md text-sm font-semibold text-white/90 hover:bg-white/10 border border-white/20"
+                    >
+                        Usuarios
+                    </button>
+                    <a
+                        href="index.html"
+                        class="px-3 py-2 rounded-md text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white"
+                    >
+                        Vista de usuario
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- CONTENIDO -->
+        <main class="flex-1">
+            <div class="max-w-6xl mx-auto px-4 py-6 space-y-10">
+                <!-- SECCIÓN PRÉSTAMOS -->
+                <section id="admin-section-loans" class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">📘</span>
+                        <h2 class="text-2xl font-semibold text-blue-700">
+                            Gestión de préstamos
+                        </h2>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Revisa y administra todos los préstamos registrados en el sistema.
+                    </p>
+
+                    <!-- Filtros de préstamos -->
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminFiltroFecha">
+                                Fecha
+                            </label>
+                            <input
+                                type="date"
+                                id="adminFiltroFecha"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminFiltroUsuario">
+                                Usuario
+                            </label>
+                            <input
+                                type="text"
+                                id="adminFiltroUsuario"
+                                placeholder="Nombre del usuario"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminFiltroEquipo">
+                                Equipo
+                            </label>
+                            <input
+                                type="text"
+                                id="adminFiltroEquipo"
+                                placeholder="Número o tipo"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminFiltroEstadoPrestamo">
+                                Estado préstamo
+                            </label>
+                            <select
+                                id="adminFiltroEstadoPrestamo"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            >
+                                <option value="">Todos</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Devuelto">Devuelto</option>
+                                <option value="Eliminado">Eliminado</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button
+                                type="button"
+                                id="adminBtnLimpiarFiltrosPrestamos"
+                                class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold transition"
+                            >
+                                Limpiar filtros
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Exportar a Excel / CSV -->
+                    <div class="flex flex-col md:flex-row items-start md:items-end gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminExportFecha">
+                                Fecha de referencia
+                            </label>
+                            <input
+                                type="date"
+                                id="adminExportFecha"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminExportRango">
+                                Rango de exportación
+                            </label>
+                            <select
+                                id="adminExportRango"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            >
+                                <option value="dia">Día</option>
+                                <option value="semana">Semana</option>
+                                <option value="mes">Mes</option>
+                                <option value="semestre">Semestre</option>
+                                <option value="todo">Todo el historial</option>
+                            </select>
+                        </div>
+                        <div class="md:ml-auto">
+                            <button
+                                type="button"
+                                id="adminExportCSVBtn"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm"
+                            >
+                                <span class="text-lg leading-none">📊</span>
+                                <span>Exportar préstamos (CSV)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de préstamos -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse bg-white rounded-xl shadow-sm">
+                            <thead>
+                                <tr class="bg-blue-600 text-white">
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        ID
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Usuario
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Curso
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Ubicación
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        N° equipo
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Tipo
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Estado equipo
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Fecha/Hora
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Estado préstamo
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-center text-xs sm:text-sm">
+                                        Acciones
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTablaPrestamos">
+                                <tr>
+                                    <td
+                                        colspan="10"
+                                        class="border border-gray-300 px-4 py-6 text-center text-gray-500"
+                                    >
+                                        Cargando préstamos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN EQUIPOS -->
+                <section id="admin-section-devices" class="space-y-4 hidden">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">💼</span>
+                        <h2 class="text-2xl font-semibold text-blue-700">
+                            Equipos y salas
+                        </h2>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Administra los equipos disponibles: crea, edita o elimina registros de la tabla <code>devices</code>.
+                    </p>
+
+                    <!-- Formulario de dispositivo -->
+                    <form id="adminDeviceForm" class="grid gap-4 md:grid-cols-4 bg-white rounded-xl shadow-sm p-4">
+                        <input type="hidden" id="adminDeviceId" />
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminDeviceNombre">
+                                Nombre / Sala
+                            </label>
+                            <input
+                                type="text"
+                                id="adminDeviceNombre"
+                                placeholder="Ej: 1°, Sala de música..."
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminDeviceTipo">
+                                Tipo
+                            </label>
+                            <select
+                                id="adminDeviceTipo"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            >
+                                <option value="">Seleccione un tipo</option>
+                                <option value="PC">PC</option>
+                                <option value="Notebook">Notebook</option>
+                                <option value="Parlante">Parlante</option>
+                                <option value="Proyector">Proyector</option>
+                                <option value="Sala">Sala</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminDeviceEstado">
+                                Estado
+                            </label>
+                            <select
+                                id="adminDeviceEstado"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            >
+                                <option value="">Seleccione un estado</option>
+                                <option value="Disponible">Disponible</option>
+                                <option value="En uso">En uso</option>
+                                <option value="En reparación">En reparación</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1" for="adminDeviceUbicacion">
+                                Ubicación detallada
+                            </label>
+                            <input
+                                type="text"
+                                id="adminDeviceUbicacion"
+                                placeholder="Ej: Laboratorio, Biblioteca..."
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white"
+                            />
+                        </div>
+                        <div class="md:col-span-4 flex flex-wrap gap-3 justify-end">
+                            <button
+                                type="button"
+                                id="adminDeviceBtnCancelar"
+                                class="px-4 py-2 rounded-lg text-sm font-semibold border border-gray-300 text-gray-700 hover:bg-gray-100"
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                type="submit"
+                                class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white"
+                            >
+                                Guardar dispositivo
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Tabla de dispositivos -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse bg-white rounded-xl shadow-sm">
+                            <thead>
+                                <tr class="bg-blue-600 text-white">
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        ID
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Nombre / Sala
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Tipo
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Estado
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Ubicación
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-center text-xs sm:text-sm">
+                                        Acciones
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTablaDispositivos">
+                                <tr>
+                                    <td
+                                        colspan="6"
+                                        class="border border-gray-300 px-4 py-6 text-center text-gray-500"
+                                    >
+                                        Cargando dispositivos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN USUARIOS (RESUMEN) -->
+                <section id="admin-section-users" class="space-y-4 hidden">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">👥</span>
+                        <h2 class="text-2xl font-semibold text-blue-700">
+                            Usuarios (resumen)
+                        </h2>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Resumen de usuarios basado en la tabla de préstamos. Para una gestión completa de usuarios se requeriría una tabla adicional en la base de datos.
+                    </p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse bg-white rounded-xl shadow-sm">
+                            <thead>
+                                <tr class="bg-blue-600 text-white">
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Usuario
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Total de préstamos
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Último préstamo
+                                    </th>
+                                    <th class="border border-blue-500 px-3 py-2 text-left text-xs sm:text-sm">
+                                        Equipos distintos
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTablaUsuarios">
+                                <tr>
+                                    <td
+                                        colspan="4"
+                                        class="border border-gray-300 px-4 py-6 text-center text-gray-500"
+                                    >
+                                        Cargando información de usuarios...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

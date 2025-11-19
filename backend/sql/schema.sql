@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS registro_pcs
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+
+USE registro_pcs;
+
+CREATE TABLE IF NOT EXISTS devices (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    estado VARCHAR(50) NOT NULL,
+    ubicacion VARCHAR(100) NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS loans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(100) NOT NULL,
+    curso VARCHAR(100) NOT NULL,
+    ubicacion VARCHAR(100) NOT NULL,
+    numero_equipo VARCHAR(100) NOT NULL,
+    tipo_equipo VARCHAR(50) NOT NULL,
+    estado_equipo VARCHAR(50) NOT NULL,
+    fecha_hora_prestamo DATETIME NOT NULL,
+    devuelto TINYINT(1) NOT NULL DEFAULT 0,
+    estado_prestamo VARCHAR(50) NOT NULL DEFAULT 'Pendiente',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
